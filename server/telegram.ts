@@ -12,17 +12,17 @@ export function buildStatusNotificationText(
 ): string | null {
   switch (status) {
     case 'accepted':
-      return `✅ Заказ №${orderId} принят в работу!`;
+      return `Заказ №${orderId} принят в работу!`;
     case 'cooking':
-      return `🌯 Заказ №${orderId} уже готовится на вертеле!`;
+      return `Заказ №${orderId} уже готовится на вертеле!`;
     case 'delivering':
       return deliveryType === 'pickup'
-        ? `🛍 Заказ №${orderId} готов к выдаче! Ждём вас.`
-        : `🛵 Заказ №${orderId} передан курьеру и уже в пути!`;
+        ? `Заказ №${orderId} готов к выдаче! Ждём вас.`
+        : `Заказ №${orderId} передан курьеру и уже в пути!`;
     case 'done':
-      return `🎉 Заказ №${orderId} доставлен. Приятного аппетита!`;
+      return `Заказ №${orderId} доставлен. Приятного аппетита!`;
     case 'cancelled':
-      return `❌ Заказ №${orderId} отменён.`;
+      return `Заказ №${orderId} отменён.`;
     case 'new':
       return null;
   }

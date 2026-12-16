@@ -1,21 +1,11 @@
-/**
- * Конфигурационный файл подключения к базе данных Supabase.
- *
- * Рекомендуемый способ: задайте переменные SUPABASE_URL и SUPABASE_SERVICE_ROLE_KEY
- * в локальном файле `.env` и в Settings -> Environment Variables на Vercel.
- *
- * ВАЖНО: Никогда не коммитьте реальный `serviceRoleKey` в git и не передавайте его
- * во фронтенд (не используйте префикс VITE_).
- */
-
 export interface SupabaseConfig {
-  /** URL проекта Supabase, например: https://xyzcompany.supabase.co */
+
   url: string;
-  /** Секретный ключ service_role для работы серверных функций Vercel */
+
   serviceRoleKey: string;
-  /** Публичный anon-ключ (опционально) */
+
   anonKey: string;
-  /** Схема PostgreSQL (по умолчанию public) */
+ 
   schema: string;
 }
 
@@ -26,10 +16,7 @@ export const supabaseConfig: SupabaseConfig = {
   schema: process.env.SUPABASE_SCHEMA?.trim() || 'public',
 };
 
-/**
- * Возвращает провалидированную конфигурацию Supabase или бросает понятную ошибку,
- * если обязательные параметры подключения не заполнены.
- */
+
 export function getSupabaseConfig(): SupabaseConfig {
   const url = process.env.SUPABASE_URL?.trim() || supabaseConfig.url;
   const serviceRoleKey =
